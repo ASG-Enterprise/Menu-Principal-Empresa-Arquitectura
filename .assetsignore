@@ -1,0 +1,8 @@
+.git
+.wrangler
+.assetsignore
+README.md
+wrangler.json
+desktop.ini
+Docs
+.gitignore
