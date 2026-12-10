@@ -123,7 +123,7 @@ window.addEventListener('load', function () {
 (function () {
     if (!('IntersectionObserver' in window)) return;
     const elementos = document.querySelectorAll(
-        '.titulo-seccion, .precio-card, .tarjeta, .paso, .linea-card, .proyecto-mini, .df-uso, .cifra, .hero-visual,' +
+        '.titulo-seccion, .precio-card, .tarjeta, .paso, .linea-card, .proyecto-mini, .df-uso, .cifra,' +
         ' .dos-col > *, .faq details, .cta-final, .contacto-lateral, .vacio, .scope-card, .contact-card,' +
         ' .process-step, .related-card, .case-row, .footer-grid > *'
     );
@@ -176,4 +176,25 @@ window.addEventListener('load', function () {
     window.addEventListener('scroll', pedir, { passive: true });
     window.addEventListener('resize', pedir);
     mover();
+})();
+
+
+// --- 6. TELÓN: el contenido se envuelve en una "hoja" que al final descubre el pie ---
+(function () {
+    const pie = document.querySelector('.site-footer');
+    if (!pie) return;
+    const lienzo = document.createElement('div');
+    lienzo.className = 'lienzo';
+    // Se mueve todo lo anterior al pie, salvo lo que flota fijo (botones, visores) y los scripts
+    [...document.body.children].forEach((el) => {
+        if (el === pie || el.tagName === 'SCRIPT') return;
+        if (el.compareDocumentPosition(pie) & Node.DOCUMENT_POSITION_PRECEDING) return;
+        if (el.id !== 'gold-wave-canvas' && getComputedStyle(el).position === 'fixed') return;
+        lienzo.appendChild(el);
+    });
+    pie.before(lienzo);
+    // Solo si el pie entra en la pantalla; si es más alto, se deja normal
+    const ajustar = () => document.documentElement.classList.toggle('telon', pie.offsetHeight < window.innerHeight * 0.9);
+    window.addEventListener('resize', ajustar);
+    ajustar();
 })();

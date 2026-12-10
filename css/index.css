@@ -1,3 +1,6 @@
+/* Fuente de toda la web: Roboto Condensed (Google Fonts), pesos 400 a 900 */
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400..900&display=swap');
+
 /* ==========================================================================
    1. VARIABLES Y CONFIGURACIÓN BASE (Tema claro con los colores del logo CAT&L)
    ========================================================================== */
@@ -16,7 +19,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: 'Roboto Condensed', 'Arial Narrow', Arial, sans-serif;
 }
 
 body {
@@ -3012,4 +3015,168 @@ html { scroll-padding-top: 90px; }
 @media (prefers-reduced-motion: reduce) {
     .hero-foto img { animation: none; }
     .proyecto-mini img { scale: none; }
+}
+
+/* ==========================================================================
+   17. LENGUAJE VISUAL INSPIRADO EN LA REFERENCIA (solo estructura y movimiento)
+   ========================================================================== */
+/* --- Menú flotante tipo "píldora" de vidrio --- */
+header {
+    padding: 12px 3% 0;
+    background: transparent !important;
+}
+
+header .navbar {
+    max-width: 1220px;
+    margin: 0 auto;
+    height: 68px;
+    padding: 0 22px 0 26px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.75) !important;
+    background-color: rgba(255, 255, 255, 0.68) !important;
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow: 0 10px 28px rgba(32, 32, 32, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+header .navbar .logo-container img { height: 46px; }
+
+header.con-scroll .navbar {
+    height: 58px;
+    background-color: rgba(255, 255, 255, 0.82) !important;
+    box-shadow: 0 14px 34px rgba(32, 32, 32, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+header.con-scroll .navbar .logo-container img { height: 40px; }
+
+@media (max-width: 1024px) {
+    header { padding: 10px 12px 0; }
+    header .navbar,
+    header.con-scroll .navbar { height: auto; padding: 8px 10px 8px 18px; }
+    header .navbar.menu-abierto { border-radius: 24px; }
+    header .navbar .logo-container img,
+    header.con-scroll .navbar .logo-container img { height: 40px; }
+    .menu-toggle { border-radius: 999px; }
+}
+
+/* --- Botones en forma de píldora que se elevan al pasar el mouse --- */
+.btn-principal,
+.btn-secundario { border-radius: 999px; }
+
+.btn-secundario:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(32, 32, 32, 0.10); }
+
+/* --- Entrada de la portada: el texto aparece desenfocado y se enfoca --- */
+@keyframes enfoque {
+    from { opacity: 0; filter: blur(14px); translate: 0 18px; }
+    to   { opacity: 1; filter: blur(0); translate: 0 0; }
+}
+
+.hero-df .tag, .hero-df h1, .hero-df .bajada, .hero-df .hero-acciones, .hero-df .hero-checks, .hero-df .hero-visual,
+.pagina-hero .migas, .pagina-hero .tag, .pagina-hero h1, .pagina-hero .bajada, .pagina-hero .hero-checks, .pagina-hero .contacto-lateral {
+    animation: enfoque 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-df h1, .pagina-hero h1 { animation-delay: 0.08s; }
+.hero-df .bajada, .pagina-hero .bajada { animation-delay: 0.18s; }
+.hero-df .hero-acciones, .pagina-hero .hero-checks { animation-delay: 0.28s; }
+.hero-df .hero-checks, .pagina-hero .contacto-lateral { animation-delay: 0.36s; }
+.hero-df .hero-visual { animation-delay: 0.42s; animation-duration: 1.2s; }
+
+/* Brillo suave con el color del logo detrás de la portada */
+.hero-df::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(110% 80% at 70% -10%, rgba(213, 145, 48, 0.18) 0%, rgba(213, 145, 48, 0.06) 35%, rgba(250, 248, 244, 0) 65%);
+}
+
+/* Aparición al bajar: recorrido más corto y frenado suave, como en la referencia */
+.revelar {
+    translate: 0 24px;
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --- Llamado final con manchas de color desenfocadas --- */
+.cta-final::after {
+    content: "";
+    position: absolute;
+    left: 20%;
+    bottom: -120px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(213, 145, 48, 0.28);
+    filter: blur(90px);
+    pointer-events: none;
+}
+
+/* --- Pasos del proceso: en celular se apilan como tarjetas al bajar --- */
+@media (max-width: 640px) {
+    .proceso-grid { gap: 14px; }
+    .paso {
+        position: sticky;
+        top: 96px;
+        padding: 74px 20px 20px;
+        background: #ffffff;
+        border: 1px solid rgba(32, 32, 32, 0.08);
+        border-radius: 18px;
+        box-shadow: 0 12px 32px rgba(32, 32, 32, 0.08);
+    }
+    .paso::before { top: 20px; left: 20px; }
+}
+
+/* --- Telón: el contenido es una "hoja" que al terminar descubre el pie --- */
+.telon .lienzo {
+    position: relative;
+    z-index: 2;
+    background: #faf8f4;
+    border-radius: 0 0 40px 40px;
+    overflow: clip;
+    box-shadow: 0 22px 50px rgba(32, 32, 32, 0.22);
+}
+
+/* Las ondas quedan fijas dentro de la hoja sin pintarse sobre el pie */
+.telon .lienzo > #gold-wave-canvas {
+    position: sticky !important;
+    display: block;
+    width: 100% !important;
+    margin-bottom: -100vh;
+}
+
+.telon .site-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 0;
+    padding-top: 90px;
+}
+
+/* Marca gigante y tenue al fondo del pie */
+.site-footer { overflow: hidden; }
+
+.site-footer > * { position: relative; z-index: 1; }
+
+.site-footer::after {
+    content: "CAT&L";
+    position: absolute;
+    left: 50%;
+    bottom: -0.12em;
+    translate: -50% 0;
+    font-size: clamp(64px, 17vw, 240px);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.04);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+@media (max-width: 640px) {
+    .telon .lienzo { border-radius: 0 0 26px 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-df .tag, .hero-df h1, .hero-df .bajada, .hero-df .hero-acciones, .hero-df .hero-checks, .hero-df .hero-visual,
+    .pagina-hero .migas, .pagina-hero .tag, .pagina-hero h1, .pagina-hero .bajada, .pagina-hero .hero-checks, .pagina-hero .contacto-lateral { animation: none; }
 }
