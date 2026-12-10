@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Visor3D from '../islas/Visor3D.jsx';
+import '../styles/Galeria.css';
+---
+<Base titulo="Galería 3D & Recorridos | CAT&L" descripcion="Explora en 3D la propuesta arquitectónica de CAT&L y recórrela desde cualquier ángulo.">
+    <main class="container" style="padding-top: 130px; padding-bottom: 80px;">
+      <h1 class="section-title">Entorno 3D &amp; Recorridos Virtuales</h1>
+      <p style="text-align: center; color: var(--text-muted); margin-bottom: 35px; font-size: 16px;">
+        Explora nuestra propuesta arquitectónica en tiempo real e interactúa con el modelo desde cualquier ángulo.
+      </p>
+      <div class="viewer-3d-wrapper">
+        <Visor3D client:load />
+        <div class="viewer-instructions">
+          <div class="instruction-item"><span>🖱️ Clic Izquierdo:</span> Rotar vista 360°</div>
+          <div class="instruction-item"><span>🔍 Rueda del Ratón:</span> Zoom (Acercar/Alejar)</div>
+          <div class="instruction-item"><span>✨ Doble Clic:</span> Centrar punto de vista</div>
+        </div>
+      </div>
+    </main>
+</Base>

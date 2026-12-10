@@ -1,0 +1,6 @@
+# Las páginas .html antiguas siguen existiendo con el mismo nombre (Astro las genera así),
+# y Cloudflare las sirve también sin ".html". Solo se redirigen las que cambiaron de nombre.
+/casosdeexito.html /proyectos 301
+/casosdeexito /proyectos 301
+/servicios/abogados /servicios/saneamiento-fisico-legal 301
+/servicios/abogados.html /servicios/saneamiento-fisico-legal 301

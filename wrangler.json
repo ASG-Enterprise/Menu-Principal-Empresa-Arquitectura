@@ -2,7 +2,8 @@
   "name": "arquitecturayserviciosgenerales",
   "compatibility_date": "2026-09-11",
   "assets": {
-    "directory": "./",
-    "html_handling": "drop-trailing-slash"
+    "directory": "./frontend/dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
   }
 }

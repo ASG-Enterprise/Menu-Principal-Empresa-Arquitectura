@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import GaleriaProyectos from '../islas/GaleriaProyectos.jsx';
+import '../styles/Proyectos.css';
+---
+<Base titulo="Portafolio de Proyectos | CAT&L" descripcion="Proyectos de arquitectura de Construcciones, Asesoramiento Técnico & Legal S.A.C.: fachadas, interiores y planos.">
+    <div class="pagina-proyectos">
+      <section class="container" style="padding-top: 130px; padding-bottom: 80px;">
+        <h1 class="section-title">Portafolio de Proyectos</h1>
+        <p class="portfolio-subtitle" style="text-align: center; color: var(--text-muted); margin-bottom: 50px; font-size: 16px;">
+          Selecciona un proyecto para abrir su galería fotográfica completa. También puedes recorrer nuestro
+          <a href="/galeria" style="color: var(--accent-text); font-weight: 700;">modelo 3D</a>.
+        </p>
+        {/* Isla de React: se envía como HTML ya armado y luego se activa en el navegador */}
+        <GaleriaProyectos client:load />
+      </section>
+    </div>
+</Base>

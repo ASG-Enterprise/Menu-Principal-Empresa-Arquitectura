@@ -1,0 +1,107 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/Arquitectura.css';
+---
+<Base titulo="Arquitectura y Diseño | CAT&L">
+    <main class="container service-page-header">
+      <div style={{ maxWidth: "1150px", margin: "0 auto" }}><span class="service-tag">Área de Arquitectura & Urbanismo</span>
+        <h1 class="service-main-title">Diseño Arquitectónico, Planificación y Modelado BIM</h1>
+        {/* 1. BLOQUE PRINCIPAL (DESCRIPCIÓN + FOTO REAL DESTACADA) */}
+        <div class="service-hero-grid">
+          <div>
+            <p class="service-intro-text"> En <strong>CAT&L</strong> formulamos proyectos arquitectónicos viables, vanguardistas y estrictamente ceñidos al <strong>Reglamento Nacional de Edificaciones (RNE)</strong>. Desarrollamos desde la cabida volumétrica preliminar hasta los expedientes ejecutivos requeridos para la obtención de licencias de edificación municipal en Lima. </p>
+            <div class="feature-badge-item">
+              <h4>Anteproyectos & Estudios de Parámetros</h4>
+              <p>Evaluación de retiros normativos, densidad neta, coeficientes de edificación y porcentaje de área libre según la zonificación de tu terreno.</p>
+            </div>
+            <div class="feature-badge-item">
+              <h4>Expedientes Ejecutivos para Licencia Municipal</h4>
+              <p>Planos de arquitectura acotados, plantas, cortes longitudinales, elevaciones y especificaciones técnicas listos para firma CAP y trámite en comuna.</p>
+            </div>
+            <div class="feature-badge-item">
+              <h4>Modelado BIM & Renders Fotorrealistas</h4>
+              <p>Compatibilización tridimensional previa para evitar colisiones con redes estructurales e hidrosanitarias, facilitando la preventa inmobiliaria.</p>
+            </div>
+          </div>
+          {/* Imagen Real: Proyecto Olinda Campos */}
+          <div class="service-main-image-box"><img src="/proyectos de empresa/Olinda Campos/Fachada02.jpg" alt="Proyecto Olinda Campos - Arquitectura CAT&L" />
+            <div class="image-caption-badge"><span>Proyecto Multifamiliar Olinda Campos</span>
+              <a href="/proyectos#olinda-campos">Ver Álbum (13 fotos) →</a>
+            </div>
+          </div>
+        </div>
+        {/* 2. ALCANCES TÉCNICOS Y DISCIPLINAS */}
+        <section class="technical-scope-section"><span class="service-tag">Alcance Técnico</span>
+          <h3 style={{ fontSize: "26px", color: "var(--text-main)", margin: "0 0 10px 0" }}>Disciplinas y Entregables del Proyecto</h3>
+          <p style={{ color: "var(--text-muted)", fontSize: "15px", margin: "0" }}>Cada proyecto se entrega con documentación de ingeniería de detalle para constructores e inversionistas.</p>
+          <div class="scope-grid">
+            <div class="scope-card">
+              <h4>1. Arquitectura Residencial</h4>
+              <p>Diseño de viviendas unifamiliares, residenciales de playa y edificios multifamiliares con óptima ventilación e iluminación natural.</p>
+            </div>
+            <div class="scope-card">
+              <h4>2. Arquitectura Comercial</h4>
+              <p>Desarrollo de locales comerciales, oficinas corporativas y galerías respetando flujos de evacuación y accesibilidad universal.</p>
+            </div>
+            <div class="scope-card">
+              <h4>3. Compatibilización BIM</h4>
+              <p>Detección temprana de interferencias entre el diseño arquitectónico y las ingenierías (estructuras, eléctricas y sanitarias).</p>
+            </div>
+            <div class="scope-card">
+              <h4>4. Distribución Interior</h4>
+              <p>Diseño de áreas comunes, lobby de ingreso, terrazas y optimización de metrajes para elevar el valor del m² en venta.</p>
+            </div>
+          </div>
+        </section>
+        {/* 3. METODOLOGÍA DE TRABAJO (4 FASES) */}
+        <section class="process-section"><span class="service-tag">Metodología CAT&L</span>
+          <h3 style={{ fontSize: "24px", color: "var(--text-main)", margin: "0 0 8px 0" }}>¿Cómo Desarrollamos tu Proyecto?</h3>
+          <p style={{ color: "var(--text-muted)", fontSize: "14px", margin: "0" }}>Un flujo transparente desde el boceto inicial hasta la aprobación municipal.</p>
+          <div class="process-grid">
+            <div class="process-step"><span class="step-number">Fase 01</span>
+              <h4>Briefing & Parámetros</h4>
+              <p>Recibimos tus requerimientos de inversión y solicitamos el Certificado de Parámetros Urbanísticos del predio.</p>
+            </div>
+            <div class="process-step"><span class="step-number">Fase 02</span>
+              <h4>Anteproyecto 3D</h4>
+              <p>Modelamos volumetrías y distribución funcional para que valides el diseño antes de pasar a ingeniería de detalle.</p>
+            </div>
+            <div class="process-step"><span class="step-number">Fase 03</span>
+              <h4>Desarrollo Ejecutivo</h4>
+              <p>Elaboración de planos constructivos detallados, cuadros de acabados y especificaciones técnicas completas.</p>
+            </div>
+            <div class="process-step"><span class="step-number">Fase 04</span>
+              <h4>Aprobación & Licencia</h4>
+              <p>Armado de la carpeta técnica sellada por colegiados (CAP) lista para el ingreso a comisión municipal.</p>
+            </div>
+          </div>
+        </section>
+        {/* 4. CASOS DE ÉXITO DE ESTA ESPECIALIDAD (FOTOS REALES) */}
+        <section class="related-projects-section"><span class="service-tag">Portafolio Relacionado</span>
+          <h3 style={{ fontSize: "24px", color: "var(--text-main)", margin: "0 0 10px 0" }}>Diseños Desarrollados por CAT&L</h3>
+          <p style={{ color: "var(--text-muted)", fontSize: "14px", margin: "0" }}>Explora algunos de los proyectos arquitectónicos ejecutados y en planos:</p>
+          <div class="related-grid">
+            {/* Proyecto Aparcana */}
+            <a href="/proyectos#aparcana" class="related-card">{" "}<img src="/proyectos de empresa/Aparcana/Boceto04.jpg" alt="Proyecto Aparcana" class="related-thumb" />{" "}
+              <div class="related-info">
+                <h4>Proyecto Aparcana</h4>
+                <p>Propuesta arquitectónica comercial con fachada moderna y estacionamientos.</p><span class="related-link">Ver Ficha en Portafolio →</span>
+              </div>{" "}</a>
+            {/* Proyecto Elsa Ramírez */}
+            <a href="/proyectos#elsa-ramirez" class="related-card">{" "}<img src="/proyectos de empresa/Elsa Ramirez/Entrada Principal.jpg" alt="Proyecto Elsa Ramirez" class="related-thumb" />{" "}
+              <div class="related-info">
+                <h4>Proyecto Elsa Ramírez</h4>
+                <p>Vivienda residencial unifamiliar con terraza superior y acabados rústico-modernos.</p><span class="related-link">Ver Ficha en Portafolio →</span>
+              </div>{" "}</a>
+            {/* Visor 3D Interactivo */}
+            <a href="/galeria" class="related-card" style={{ borderColor: "rgba(213, 145, 48, 0.4)" }}>{" "}<img src="/proyectos de empresa/madrid constructores inmobiliarios/Sala01.jpg" alt="Recorrido 3D" class="related-thumb" />{" "}
+              <div class="related-info">
+                <h4>Maqueta 3D Interactiva</h4>
+                <p>Interactúa con nuestro modelo tridimensional en tiempo real dentro del visor web.</p><span class="related-link" style={{ color: "#e3a24a" }}>Abrir Visor 3D →</span>
+              </div>{" "}</a>
+          </div>
+        </section>
+      </div>
+    </main>
+    
+</Base>
