@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import IconoWhatsApp from '../../components/astro/IconoWhatsApp.astro';
 import IconoTelefono from '../../components/astro/IconoTelefono.astro';
+import GuiaDeclaratoria from '../../components/astro/GuiaDeclaratoria.astro';
 ---
 <Base titulo="Declaratoria de fábrica | CAT&L" descripcion="Inscribimos en SUNARP lo que construiste o ampliaste: planos, expediente técnico-legal y trámite hasta la inscripción.">
     <main>
@@ -27,6 +28,11 @@ import IconoTelefono from '../../components/astro/IconoTelefono.astro';
         </div>
       </section>
       <section class="seccion">
+        <div class="bloque" id="guia"><span class="tag">Guía paso a paso</span>
+          <h2 class="titulo-seccion">Entiende el trámite tarjeta por tarjeta</h2>
+          <p class="bloque-intro">Presiona la tarjeta para ver la siguiente.</p>
+          <GuiaDeclaratoria />
+        </div>
         <div class="bloque"><span class="tag">Por qué hacerla</span>
           <h2 class="titulo-seccion">Tu construcción existe, pero para Registros Públicos no</h2>
           <div class="tarjetas">
@@ -153,7 +159,7 @@ import IconoTelefono from '../../components/astro/IconoTelefono.astro';
             </details>
             <details>
               <summary>¿Puedo regularizar si construí sin licencia?</summary>
-              <div><span class="pendiente">[PENDIENTE: respuesta del Arq. Alejandro]</span>
+              <div>Sí, en los casos que cubre la Ley 27157, Ley de Regularización de Edificaciones. Depende de la fecha en que construiste: envíanos tu número de partida y lo revisamos.
               </div>
             </details>
             <details>

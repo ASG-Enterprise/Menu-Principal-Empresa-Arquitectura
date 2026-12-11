@@ -86,11 +86,11 @@ function telon() {
 const SELECTOR_BLOQUES =
   '.precio-card, .tarjeta, .paso, .linea-card, .df-uso, .cifra, .subtitulo-seccion, .bloque-intro, .lineas-nota,' +
   ' .dos-col > *, .faq details, .cta-final, .contacto-lateral, .vacio, .scope-card, .contact-card, .lista-check li,' +
-  ' .process-step, .related-card, .case-row, .feature-badge-item, .instruction-item, .viewer-3d-wrapper,' +
+  ' .process-step, .related-card, .case-row, .feature-badge-item, .instruction-item, .viewer-3d-wrapper, .topo-item,' +
   ' .nosotros-df > *, .header-seccion > .tag, .bloque > .tag, .footer-grid > *';
 const SELECTOR_TITULOS = '.titulo-seccion, .section-title, .cta-final h2';
 // Fotos que se descubren de abajo hacia arriba mientras la imagen se aleja (zoom de 1.3 a 1)
-const SELECTOR_FOTOS = '.proyecto-mini, .service-main-image-box';
+const SELECTOR_FOTOS = '.proyecto-mini, .service-main-image-box, .topo-foto';
 
 // Envuelve cada palabra del título en una "ventana" para que pueda subir desde abajo
 function partirPalabras(el) {

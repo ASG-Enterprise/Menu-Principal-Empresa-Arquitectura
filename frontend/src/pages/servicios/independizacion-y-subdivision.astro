@@ -27,6 +27,26 @@ import IconoTelefono from '../../components/astro/IconoTelefono.astro';
         </div>
       </section>
       <section class="seccion">
+        <div class="bloque">
+          <div class="indep-valor">
+            <figure class="indep-figura">
+              <img src="/imagenes/servicios/indep-edificio.webp" width="398" height="440" loading="lazy" alt="Edificio de cuatro pisos dividido en cuatro unidades inmobiliarias">
+              <ul class="indep-unidades">
+                {[4, 3, 2, 1].map((n) => <li><strong>{n}</strong>Unidad inmobiliaria</li>)}
+              </ul>
+            </figure>
+            <div><span class="tag">¿Para qué sirve la independización?</span>
+              <h2 class="titulo-seccion">Tu casa vale más si cada piso es independiente</h2>
+              <p class="bloque-intro">Una independización es un proceso técnico que sirve para la repartición entre propietarios: otorga a cada miembro autonomía para gestionar su parte de manera independiente.</p>
+              <ul class="lista-check">
+                <li>Vende o hipoteca cada piso por separado</li>
+                <li>Título propio registrado en SUNARP</li>
+                <li>Evita problemas de herencia y familiares</li>
+                <li>Más valor para tu propiedad</li>
+              </ul>
+            </div>
+          </div>
+        </div>
         <div class="bloque"><span class="tag">Dos trámites</span>
           <h2 class="titulo-seccion">¿Independización o subdivisión?</h2>
           <div class="tarjetas">
@@ -36,7 +56,7 @@ import IconoTelefono from '../../components/astro/IconoTelefono.astro';
             </div>
             <div class="tarjeta">
               <h3>Subdivisión</h3>
-              <p>Un terreno se divide en lotes, cada uno con su propia partida.</p>
+              <p>Un terreno se divide en lotes, cada uno con su propia partida. Antes se mide con un <a href="/servicios/levantamiento-topografico">levantamiento topográfico</a>.</p>
             </div>
             <div class="tarjeta">
               <h3>Reglamento interno</h3>
@@ -47,6 +67,11 @@ import IconoTelefono from '../../components/astro/IconoTelefono.astro';
         <div class="bloque"><span class="tag">Antes de empezar</span>
           <h2 class="titulo-seccion">Primero se declara, después se independiza</h2>
           <p class="bloque-intro">Para independizar las unidades de un edificio, la construcción debe estar inscrita. Si aún no lo está, empezamos por la declaratoria de fábrica.</p>
+          <ol class="indep-ruta">
+            <li><img src="/imagenes/servicios/indep-planos.webp" loading="lazy" alt=""><span>1. Planos</span></li>
+            <li><img src="/imagenes/servicios/indep-sello.webp" loading="lazy" alt=""><span>2. Declaratoria de fábrica</span></li>
+            <li><img src="/imagenes/servicios/indep-edificio.webp" loading="lazy" alt=""><span>3. Independización</span></li>
+          </ol>
           <a href="/servicios/declaratoria-de-fabrica" class="btn-secundario">Ver declaratoria de fábrica →</a>
         </div>
         <div class="bloque"><span class="tag">Qué incluye</span>
