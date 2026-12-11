@@ -1,6 +1,6 @@
 # Migración del frontend a Astro (HTML) con islas de React
 
-Documento interno (no se sube a GitHub). Rama: `objetivo6-react`. Fecha: 10-12-2026.
+Documento interno (no se sube a GitHub). Rama: `objetivo6-react`. Fecha: 11-12-2026.
 Reemplaza a la versión React de una sola página (SPA) descrita en `plan-migracion-react.md`.
 
 ## 1. Por qué Astro
@@ -31,7 +31,8 @@ frontend/
     │   ├── index.astro
     │   ├── proyectos.astro, galeria.astro, inmuebles.astro, nosotros.astro, contacto.astro, 404.astro
     │   └── servicios/      declaratoria-de-fabrica, saneamiento-fisico-legal,
-    │                       independizacion-y-subdivision, area-legal, arquitectura
+    │                       independizacion-y-subdivision, area-legal, arquitectura,
+    │                       levantamiento-topografico
     ├── islas/              Componentes React (solo se cargan donde se usan)
     │   ├── Recorrido3D.jsx       Modelo 3D que se expande al bajar (inicio)
     │   ├── GaleriaProyectos.jsx  Grilla de álbumes y visor de fotos (Proyectos)
@@ -99,3 +100,25 @@ npm run preview  # prueba local de lo que se publicaría
   - datos del arquitecto;
   - modelo GLB;
   - catálogo con NestJS.
+
+## 7. Contenido de los afiches de la empresa (11-12-2026)
+
+Fuente: 13 afiches de Arquitectura & Servicios Generales SAC, misma empresa y mismo dueño, con autorización del jefe.
+
+- **Guía de declaratoria por tarjetas** (`src/components/astro/GuiaDeclaratoria.astro`, en la página de declaratoria). Son 10 tarjetas que avanzan al presionarlas, con los botones, con las flechas del teclado o deslizando el dedo. Para cambiar un texto se edita la lista `TARJETAS`. El inicio enlaza a ella.
+- **Página nueva `/servicios/levantamiento-topografico`**, con el topógrafo del afiche en la portada y dos fotos de campo alternadas (izquierda y derecha) junto a los servicios. Está en el menú, en el pie y en las tarjetas del inicio.
+- **Independización:** para qué sirve, cuatro beneficios, el edificio con sus unidades y la ruta Planos → Declaratoria → Independización.
+- **Facebook** agregado al pie y a la última tarjeta (el mismo enlace que ya estaba en Contacto). No se incluyó Instagram ni el teléfono fijo.
+- **Imágenes** en `public/imagenes/servicios/`: sin los textos ni el logo SGSG, con el tono del logo CAT&L en las de la guía. Los textos van en HTML.
+- **Referencia de diseño:** técnica "depth carousel" de la skill MotionSites (licencia MIT en sus técnicas). Se leyó desde una carpeta temporal; no quedó instalada.
+
+**Por confirmar con el arquitecto**
+- La pregunta "¿Puedo regularizar si construí sin licencia?" dejó de estar pendiente: ahora responde con la Ley 27157. La ley cubre construcciones hasta cierta fecha (31-12-2016 según la Ley 30830); conviene que revise el texto.
+- El afiche ofrece "evaluación gratuita". No se publicó: falta saber si sigue vigente. Si lo está, se reemplaza también `[PENDIENTE: ¿sin costo?]` del inicio.
+- Los afiches muestran otros celulares (993 214 521, 945 444 269, 945 225 281, 925 397 213) y el correo arqshuan@yahoo.es. Se mantuvo solo el 981 173 251 y el correo actual.
+- **Topografía, segunda entrega de textos:** los errores comunes, los servicios específicos y las frases de venta se repartieron en la portada, los cuatro servicios y el cierre. Por confirmar, porque son afirmaciones que un cliente podría exigir: "la mayoría de propiedades tienen errores en sus medidas", "precisión milimétrica" y "protegemos tu inversión de por vida".
+
+## 8. Novedades (11-12-2026)
+
+- **Arquitectura:** la página incluye un bloque de planos 3D con video (`/imagenes/servicios/arq-planos-3d.mp4`) y póster (`arq-planos-3d.jpg`). El medio usa reproducción silenciosa, repetida y controles visibles.
+- **Inventario visual de servicios:** `guia-01.webp` a `guia-09.webp` corresponden a la guía de declaratoria; `indep-*` corresponden a independización; `topo-*` corresponden a levantamiento topográfico; `arq-*` corresponden a la sección de Arquitectura.

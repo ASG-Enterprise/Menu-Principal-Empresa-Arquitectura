@@ -4,6 +4,7 @@
 import '../styles/index.css';
 import IconoWhatsApp from '../components/astro/IconoWhatsApp.astro';
 import IconoTelefono from '../components/astro/IconoTelefono.astro';
+import IconoFacebook from '../components/astro/IconoFacebook.astro';
 
 interface Props {
   titulo: string;
@@ -23,6 +24,7 @@ const SERVICIOS = [
   ['/servicios/declaratoria-de-fabrica', 'Declaratoria de fábrica'],
   ['/servicios/saneamiento-fisico-legal', 'Saneamiento físico-legal'],
   ['/servicios/independizacion-y-subdivision', 'Independización y subdivisión'],
+  ['/servicios/levantamiento-topografico', 'Levantamiento topográfico'],
   ['/servicios/area-legal', 'Área legal'],
   ['/servicios/arquitectura', 'Arquitectura y diseño'],
 ];
@@ -91,7 +93,7 @@ const MENU = [
             <div>
                 <h3>Servicios</h3>
                 <ul>
-                    {SERVICIOS.slice(0, 4).map(([destino, nombre]) => <li><a href={destino}>{nombre}</a></li>)}
+                    {SERVICIOS.slice(0, 5).map(([destino, nombre]) => <li><a href={destino}>{nombre}</a></li>)}
                     <li><a href="/inmuebles">Inmuebles en venta y alquiler</a></li>
                 </ul>
             </div>
@@ -100,6 +102,7 @@ const MENU = [
                 <ul>
                     <li><a href="tel:+51981173251">981 173 251</a></li>
                     <li><a href="mailto:arqshuan@gmail.com">arqshuan@gmail.com</a></li>
+                    <li><a href="https://www.facebook.com/ASGConstrucciones" target="_blank" rel="noopener"><IconoFacebook size={14} /> Facebook</a></li>
                     <li>Jr. Coronel Manuel Gómez 597, Lince, Lima</li>
                     <li>Lunes a viernes, 9:00 &ndash; 18:00</li>
                     <li><a href="/proyectos">Proyectos</a> &middot; <a href="/galeria">Galería 3D</a></li>

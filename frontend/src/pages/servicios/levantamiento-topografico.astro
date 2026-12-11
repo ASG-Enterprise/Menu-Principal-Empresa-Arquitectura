@@ -1,0 +1,120 @@
+---
+import Base from '../../layouts/Base.astro';
+import IconoWhatsApp from '../../components/astro/IconoWhatsApp.astro';
+import IconoTelefono from '../../components/astro/IconoTelefono.astro';
+
+const COTIZAR = 'https://wa.me/51981173251?text=Hola,%20quiero%20cotizar%20un%20levantamiento%20topogr%C3%A1fico.';
+---
+<Base titulo="Levantamiento topográfico | CAT&L" descripcion="¿Tu terreno mide lo que dice tu título? Levantamiento topográfico, linderos, curvas de nivel, búsqueda catastral, rectificación de áreas y subdivisiones en Lima.">
+    <main>
+      <section class="pagina-hero topo-hero">
+        <div class="pagina-hero-grid">
+          <div class="topo-hero-texto">
+            <p class="migas"><a href="/">Inicio</a> / Servicios / Levantamiento topográfico</p>
+            <span class="tag">Área técnica</span>
+            <h1>Levantamiento topográfico</h1>
+            <p class="topo-pregunta">¿Seguro que tu terreno mide lo que dice tu título?</p>
+            <p class="bajada">En el Perú, la mayoría de propiedades tienen errores en sus medidas. No saberlo te puede costar miles de soles.</p>
+            <div class="topo-acciones">
+              <a class="btn-principal" href={COTIZAR} target="_blank" rel="noopener"><IconoWhatsApp /> Cotizar por WhatsApp</a>
+              <a class="btn-secundario" href="tel:+51981173251"><IconoTelefono /> Llamar al 981 173 251</a>
+            </div>
+          </div>
+          <figure class="topo-figura">
+            <img src="/imagenes/servicios/topo-topografo.webp" width="600" height="746" alt="Topógrafo con casco y chaleco mirando por un teodolito">
+          </figure>
+        </div>
+      </section>
+      <section class="seccion">
+        <div class="bloque"><span class="tag">Nuestros servicios</span>
+          <h2 class="titulo-seccion">Qué hacemos en tu terreno</h2>
+          <p class="bloque-intro">Expertos en topografía, mapeo y subdivisión de lotes. No trabajamos sobre suposiciones: trabajamos sobre la verdad técnica, con precisión milimétrica. ¡Tu terreno, en las mejores manos!</p>
+          <div class="topo-fila">
+            <figure class="topo-foto"><img src="/imagenes/servicios/topo-campo-1.webp" width="1344" height="756" loading="lazy" alt="Topógrafo con estación total y topógrafa con prisma y tableta en un terreno"></figure>
+            <ul class="topo-lista">
+                <li class="topo-item">
+                  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 38l8-26 18 4 6 20z" /><circle cx="8" cy="38" r="2.5" /><circle cx="16" cy="12" r="2.5" /><circle cx="34" cy="16" r="2.5" /><circle cx="40" cy="36" r="2.5" /></svg>
+                  <div>
+                    <h3>Levantamiento topográfico</h3>
+                    <p>La topografía es el escáner de tu terreno: convertimos la tierra real en un plano digital exacto.</p>
+                    <p class="topo-evita"><strong>Evita tirar tu dinero.</strong> Sin curvas de nivel exactas, vas a gastar una fortuna en relleno o excavaciones innecesarias.</p>
+                    <p class="topo-incluye"><strong>Incluye:</strong> curvas de nivel.</p>
+                  </div>
+                </li>
+                <li class="topo-item">
+                  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l18 9-18 9-18-9z" /><path d="M6 24l18 9 18-9M6 33l18 9 18-9" /></svg>
+                  <div>
+                    <h3>Sistemas de Información Geográfica</h3>
+                    <p>Organizamos los datos de tu terreno sobre mapas digitales.</p>
+                    <p class="topo-incluye"><strong>Incluye:</strong> búsqueda catastral y visación de planos.</p>
+                  </div>
+                </li>
+            </ul>
+          </div>
+          <div class="topo-fila invertida">
+            <figure class="topo-foto"><img src="/imagenes/servicios/topo-campo-2.webp" width="1344" height="756" loading="lazy" alt="Dos topógrafos miden un terreno delimitado con estacas y cinta"></figure>
+            <ul class="topo-lista">
+                <li class="topo-item">
+                  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 42V8M38 42V8M10 14h28M10 34h28" /><path d="M16 24h16M20 20l-4 4 4 4M28 20l4 4-4 4" /></svg>
+                  <div>
+                    <h3>Delimitación y determinación de linderos</h3>
+                    <p>Definimos dónde empieza y dónde termina tu propiedad.</p>
+                    <p class="topo-evita"><strong>Evita construir en terreno ajeno.</strong> Sin linderos claros podrías invadir centímetros del vecino. ¿El resultado? Juicios interminables y órdenes de demolición.</p>
+                  </div>
+                </li>
+                <li class="topo-item">
+                  <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="2" /><path d="M7 22h34M22 7v34M32 22v19" /></svg>
+                  <div>
+                    <h3>Loteos y subdivisiones</h3>
+                    <p>Dividimos tu terreno en lotes. <a href="/servicios/independizacion-y-subdivision">Ver subdivisión</a></p>
+                    <p class="topo-evita"><strong>Evita problemas con SUNARP.</strong> Si tu título dice 120 metros pero la realidad es otra, habrá rechazos en SUNARP y en la municipalidad.</p>
+                    <p class="topo-incluye"><strong>Incluye:</strong> rectificación de áreas y subdivisiones.</p>
+                  </div>
+                </li>
+            </ul>
+          </div>
+        </div>
+        <div class="bloque"><span class="tag">Qué incluye</span>
+          <h2 class="titulo-seccion">El servicio completo, de principio a fin</h2>
+          <div class="tarjeta">
+            <ul class="lista-check">
+              <li>Búsqueda catastral de tu predio</li>
+              <li>Visita técnica y medición en campo</li>
+              <li>Determinación de linderos y medidas</li>
+              <li>Curvas de nivel del terreno</li>
+              <li>Plano digital de tu terreno</li>
+              <li>Visación de planos</li>
+              <li>Rectificación de áreas o subdivisión, cuando corresponde</li>
+            </ul>
+          </div>
+          <div class="tarjeta" style="margin-top: 18px;">
+            <h3>Precio</h3>
+            <p>Escríbenos por WhatsApp con la ubicación y el área aproximada de tu terreno y te enviamos la cotización. <span class="pendiente">[PENDIENTE: precio referencial «desde S/ …»]</span></p>
+          </div>
+        </div>
+        <div class="bloque"><span class="tag">Un buen plano abre los demás trámites</span>
+          <h2 class="titulo-seccion">Para qué otros servicios te sirve</h2>
+          <div class="tarjetas">
+            <a class="tarjeta" href="/servicios/saneamiento-fisico-legal">
+              <h3>Saneamiento físico-legal</h3>
+              <p>Si el área o los linderos inscritos no coinciden con la realidad, el levantamiento muestra la diferencia y con él se corrige tu partida.</p><span class="ver">Ver servicio →</span></a>
+            <a class="tarjeta" href="/servicios/independizacion-y-subdivision">
+              <h3>Subdivisión</h3>
+              <p>Para dividir tu terreno en lotes, cada uno con su propia partida, primero hay que medirlo.</p><span class="ver">Ver servicio →</span></a>
+            <a class="tarjeta" href="/servicios/declaratoria-de-fabrica">
+              <h3>Declaratoria de fábrica</h3>
+              <p>Para inscribir lo que construiste se necesitan planos, entre ellos el de ubicación y localización.</p><span class="ver">Ver servicio →</span></a>
+          </div>
+        </div>
+        <div class="bloque">
+          <div class="cta-final">
+            <div>
+              <h2>Lo que no se mide bien, se paga caro</h2>
+              <p>No solo hacemos planos: saneamos tu propiedad y protegemos tu inversión de por vida. Escríbenos para una visita técnica hoy mismo.</p>
+            </div>
+            <a class="btn-principal" href={COTIZAR} target="_blank" rel="noopener"><IconoWhatsApp /> Escríbenos por WhatsApp</a>
+          </div>
+        </div>
+      </section>
+    </main>
+</Base>

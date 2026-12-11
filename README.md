@@ -33,3 +33,22 @@ npm run preview
 La configuración de despliegue está en `wrangler.json` y publica `frontend/dist`.
 
 Sitio: https://arquitecturaserviciosgenerales.com
+
+## Contenido actualizado
+
+El sitio incluye las siguientes páginas de servicios:
+
+- Declaratoria de fábrica
+- Saneamiento físico-legal
+- Independización y subdivisión
+- Área legal
+- Arquitectura y diseño
+- Levantamiento topográfico
+
+Las novedades visuales están en `frontend/public/imagenes/servicios/`:
+
+- Imágenes WebP de independización, levantamiento topográfico y guía de declaratoria.
+- Video `arq-planos-3d.mp4` y póster `arq-planos-3d.jpg` para la sección de planos 3D de Arquitectura.
+- El logotipo vigente se encuentra en `frontend/public/logo.png`.
+
+La documentación técnica de la implementación está en `Docs/migracion-astro.md`. Los cambios de texto e imágenes comerciales deben revisarse con el arquitecto responsable antes de publicar.

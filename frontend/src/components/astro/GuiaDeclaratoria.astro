@@ -1,0 +1,98 @@
+---
+// Guía de la declaratoria de fábrica: un mazo de tarjetas que se revelan una por una al presionar.
+// Sin JavaScript se leen todas, una debajo de otra.
+import IconoWhatsApp from './IconoWhatsApp.astro';
+import IconoFacebook from './IconoFacebook.astro';
+
+const foto = (n: string) => `/imagenes/servicios/guia-${n}.webp`;
+const TARJETAS = [
+  { foto: foto('01'), etiqueta: 'Empieza aquí', titulo: '¿Construiste tu vivienda sin solicitar ningún permiso y deseas regularizarla?', texto: 'Mira esta guía y encuentra la solución.' },
+  { etiqueta: 'La solución', titulo: 'La declaratoria de fábrica', texto: 'Es la inscripción de una construcción en la Superintendencia Nacional de los Registros Públicos (SUNARP), donde se consignan sus características y condiciones técnicas. Al inscribirla se reconoce el carácter legal de la construcción.' },
+  { foto: foto('03'), etiqueta: 'Requisitos', titulo: 'Son cinco', texto: 'Pasa a la siguiente tarjeta para verlos uno por uno.' },
+  { foto: foto('04'), numero: 1, titulo: 'Plano de ubicación, localización y distribución' },
+  { foto: foto('05'), numero: 2, titulo: 'Formulario Registral (FOR)' },
+  { foto: foto('06'), numero: 3, titulo: 'Informe técnico de verificación' },
+  { foto: foto('07'), numero: 4, titulo: 'Solicitud de inscripción del título' },
+  { foto: foto('08'), numero: 5, titulo: 'Pago de la tasa registral' },
+  { foto: foto('09'), etiqueta: '¿Qué me respalda?', titulo: 'Artículo 3 de la Ley 27157', texto: 'Ley de Regularización de Edificaciones. Su alcance depende de la fecha en que se construyó: lo revisamos contigo.' },
+  { etiqueta: '¿Necesitas asesoría?', titulo: 'Cuéntanos tu caso', contacto: true },
+];
+---
+<div class="guia" role="group" aria-roledescription="guía por tarjetas" aria-label="Guía de la declaratoria de fábrica">
+  <div class="guia-mazo">
+    {TARJETAS.map((t) => (
+      <article class:list={['guia-carta', { 'sin-foto': !t.foto }]}>
+        {t.foto && <div class="guia-foto"><img src={t.foto} alt="" draggable="false" loading="lazy"></div>}
+        <div class="guia-texto">
+          {t.numero && <span class="guia-numero" aria-hidden="true">{t.numero}</span>}
+          <p class="guia-etiqueta">{t.etiqueta ?? `Requisito ${t.numero} de 5`}</p>
+          <h3>{t.titulo}</h3>
+          {t.texto && <p>{t.texto}</p>}
+          {t.contacto && (
+            <div class="guia-contacto">
+              <a class="btn-principal" href="https://wa.me/51981173251?text=Hola,%20vi%20la%20gu%C3%ADa%20de%20declaratoria%20de%20f%C3%A1brica%20y%20quiero%20asesor%C3%ADa." target="_blank" rel="noopener"><IconoWhatsApp /> WhatsApp 981 173 251</a>
+              <a class="btn-secundario" href="https://www.facebook.com/ASGConstrucciones" target="_blank" rel="noopener"><IconoFacebook /> Facebook</a>
+            </div>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+  <div class="guia-controles" hidden>
+    <button type="button" class="guia-anterior" aria-label="Tarjeta anterior">←</button>
+    <div class="guia-avance">
+      <div class="guia-barra" aria-hidden="true">{TARJETAS.map(() => <i></i>)}</div>
+      <p aria-live="polite"></p>
+    </div>
+    <button type="button" class="guia-siguiente">Siguiente →</button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.guia').forEach((guia) => {
+    const cartas = [...guia.querySelectorAll<HTMLElement>('.guia-carta')];
+    const tramos = guia.querySelectorAll('.guia-barra i');
+    const mazo = guia.querySelector<HTMLElement>('.guia-mazo')!;
+    const anterior = guia.querySelector<HTMLButtonElement>('.guia-anterior')!;
+    const siguiente = guia.querySelector<HTMLButtonElement>('.guia-siguiente')!;
+    const cuenta = guia.querySelector('.guia-avance p')!;
+    const ultima = cartas.length - 1;
+    let actual = 0;
+
+    const pintar = () => {
+      cartas.forEach((c, i) => {
+        const d = i - actual;
+        c.dataset.pos = d < 0 ? 'pasada' : d > 2 ? 'oculta' : String(d);
+        c.inert = d !== 0; // las de atrás no reciben foco ni las lee el lector de pantalla
+      });
+      tramos.forEach((t, i) => t.classList.toggle('visto', i <= actual));
+      cuenta.textContent = `Tarjeta ${actual + 1} de ${cartas.length}`;
+      anterior.disabled = actual === 0;
+      siguiente.textContent = actual === ultima ? 'Ver de nuevo ↺' : 'Siguiente →';
+    };
+    const ir = (i: number) => { actual = Math.max(0, Math.min(ultima, i)); pintar(); };
+
+    siguiente.addEventListener('click', () => ir(actual === ultima ? 0 : actual + 1));
+    anterior.addEventListener('click', () => ir(actual - 1));
+    guia.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') ir(actual + 1);
+      if (e.key === 'ArrowLeft') ir(actual - 1);
+    });
+
+    // Presionar la tarjeta avanza; deslizarla con el dedo avanza o retrocede
+    let x0 = 0, arrastre = 0;
+    mazo.addEventListener('pointerdown', (e) => { x0 = e.clientX; arrastre = 0; });
+    mazo.addEventListener('pointerup', (e) => {
+      arrastre = e.clientX - x0;
+      if (Math.abs(arrastre) > 40) ir(actual + (arrastre < 0 ? 1 : -1));
+    });
+    mazo.addEventListener('click', (e) => {
+      if (Math.abs(arrastre) > 10 || (e.target as HTMLElement).closest('a')) return;
+      ir(actual + 1);
+    });
+
+    guia.classList.add('activa');
+    guia.querySelector<HTMLElement>('.guia-controles')!.hidden = false;
+    pintar();
+  });
+</script>
