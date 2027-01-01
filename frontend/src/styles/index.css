@@ -1621,7 +1621,7 @@ header, .navbar {
     letter-spacing: 0.8px;
     text-transform: uppercase;
     padding: 0.9rem 1.8rem;
-    border-radius: 8px;
+    border-radius: 999px;
     text-decoration: none;
     box-shadow: 0 6px 20px rgba(213, 145, 48, 0.35);
     transition: all 0.3s ease;
@@ -3076,9 +3076,9 @@ header.con-scroll .navbar .logo-container img { height: 40px; }
     .menu-toggle { border-radius: 999px; }
 }
 
-/* --- Botones en forma de píldora que se elevan al pasar el mouse --- */
+/* --- Botones rectangulares que se elevan al pasar el mouse --- */
 .btn-principal,
-.btn-secundario { border-radius: 999px; }
+.btn-secundario { border-radius: 0; }
 
 .btn-secundario:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(32, 32, 32, 0.10); }
 
